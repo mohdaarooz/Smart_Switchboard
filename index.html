@@ -17,7 +17,7 @@
   :root{
     --bg:#0e1116; --panel:#161a21; --panel-2:#1c212a; --line:#262c36;
     --text:#e9edf3; --muted:#8a94a6; --faint:#5b6475;
-    --light:#ffb547; --fan:#38d3c1; --ac:#6ea8ff;
+    --light:#ffb547; --fan:#38d3c1; --ac:#6ea8ff; --auto:#b18cff;
     --good:#3ccf7a; --bad:#ff6b6b; --warn:#ffc04d;
     --radius:18px;
   }
@@ -30,16 +30,15 @@
 
   /* ---------- login ---------- */
   #login{min-height:100dvh;display:grid;place-items:center;padding:24px}
-  .card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);
-    border-radius:22px;padding:28px 22px}
+  .card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 22px}
   .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
   .brand svg{width:40px;height:40px}
-  .brand h1{font-size:20px;margin:0;font-weight:650;letter-spacing:.2px}
+  .brand h1{font-size:20px;margin:0;font-weight:650}
   .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
   label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-  input[type=text],input[type=password],input[type=number]{width:100%;padding:13px 14px;border-radius:12px;
+  input[type=text],input[type=password],input[type=number],select{width:100%;padding:12px 13px;border-radius:12px;
     border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;outline:none}
-  input:focus{border-color:var(--ac)}
+  input:focus,select:focus{border-color:var(--ac)}
   .row{display:flex;align-items:center;gap:8px;margin:16px 0 4px;color:var(--muted);font-size:14px}
   .row input{width:18px;height:18px;accent-color:var(--ac)}
   .primary{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;cursor:pointer;
@@ -52,7 +51,7 @@
 
   /* ---------- app ---------- */
   #app{max-width:560px;margin:0 auto;padding:16px 16px 120px}
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 16px}
   header h1{font-size:21px;margin:0;font-weight:650}
   header .sub{color:var(--muted);font-size:13px;margin-top:2px}
   .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
@@ -63,52 +62,115 @@
   .pill.wait .dot{background:var(--warn);animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.25}}
   .iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:12px;width:38px;height:38px;
-    display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+    display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
   .banner{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35);color:#ffb3b3;
     border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
 
-  h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-    margin:22px 4px 10px}
+  /* room card */
+  .room{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:6px}
+  .room-top{display:flex;align-items:center;gap:14px}
+  .room-ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;
+    background:var(--panel-2);color:var(--faint);transition:all .25s}
+  .room-ico svg{width:26px;height:26px}
+  .room[data-room=occupied] .room-ico{background:rgba(60,207,122,.15);color:var(--good)}
+  .room[data-room=vacating] .room-ico{background:rgba(255,192,77,.14);color:var(--warn)}
+  .room[data-room=fault] .room-ico{background:rgba(255,107,107,.14);color:var(--bad)}
+  .room-txt{flex:1;min-width:0}
+  .room-title{font-weight:650;font-size:16.5px}
+  .room-detail{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .automaster{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:none;border:0;padding:0;flex:none}
+  .automaster span{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+  .sw{width:50px;height:30px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);position:relative;flex:none;transition:all .2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--faint);transition:all .2s}
+  .automaster[aria-pressed=true] .sw{background:var(--auto);border-color:var(--auto)}
+  .automaster[aria-pressed=true] .sw::after{left:23px;background:#160b2b}
+  .automaster[aria-pressed=true] span{color:var(--auto)}
+  .automaster:disabled{opacity:.45;cursor:not-allowed}
+  .progress{height:5px;border-radius:9px;background:var(--panel-2);margin-top:14px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--warn);border-radius:9px;transition:width 1s linear}
+  .linkbtn{margin-top:12px;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:6px}
+  .linkbtn svg{transition:transform .2s}
+  .linkbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+  .radarview{margin-top:8px}
+  .radarview svg{width:100%;height:auto;display:block}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .stat{background:var(--panel-2);border-radius:12px;padding:9px 10px}
+  .stat b{display:block;font-size:15px;font-weight:650}
+  .stat small{color:var(--muted);font-size:11.5px}
+
+  h2{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin:22px 4px 10px}
+  h2 small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--faint);font-size:12px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .grid.one{grid-template-columns:1fr}
-  .tile{--c:var(--muted);position:relative;text-align:left;cursor:pointer;border-radius:var(--radius);
-    padding:14px 14px 13px;min-height:118px;background:var(--panel);border:1px solid var(--line);
-    display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,border-color .2s,transform .08s}
-  .tile:active{transform:scale(.97)}
+  .tile{--c:var(--muted);position:relative;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);
+    transition:background .2s,border-color .2s}
   .tile[data-kind=light]{--c:var(--light)} .tile[data-kind=fan]{--c:var(--fan)} .tile[data-kind=ac]{--c:var(--ac)}
-  .tile .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-    background:var(--panel-2);color:var(--faint);transition:all .2s}
+  .tile-main{width:100%;text-align:left;cursor:pointer;background:none;border:0;border-radius:var(--radius);
+    padding:14px 14px 13px;min-height:122px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s}
+  .tile-main:active{transform:scale(.97)}
+  .tile .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--panel-2);color:var(--faint);transition:all .2s}
   .tile .ico svg{width:20px;height:20px}
   .tile .name{font-weight:600;font-size:15px;margin-top:12px}
   .tile .st{font-size:13px;color:var(--muted)}
   .tile.on{background:color-mix(in srgb,var(--c) 13%,var(--panel));border-color:color-mix(in srgb,var(--c) 55%,transparent)}
   .tile.on .ico{background:var(--c);color:#0b0f14}
   .tile.on .st{color:var(--c)}
+  .tile.byauto .st{color:var(--auto)}
   .tile.on[data-kind=fan] .ico svg{animation:spin 1.2s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .tile.pending{animation:pulse 1s ease-in-out infinite}
+  .tile.pending .tile-main{animation:pulse 1s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.55}}
-  .tile:disabled{cursor:not-allowed;opacity:.45}
-  .grid.one .tile{flex-direction:row;align-items:center;min-height:84px;gap:14px}
+  .tile-main:disabled,.chip:disabled{cursor:not-allowed;opacity:.45}
+  .chip{position:absolute;top:10px;right:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--faint);
+    border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 8px;cursor:pointer}
+  .chip[aria-pressed=true]{background:rgba(177,140,255,.16);border-color:rgba(177,140,255,.55);color:var(--auto)}
+  .grid.one .tile-main{flex-direction:row;align-items:center;min-height:84px;gap:14px}
   .grid.one .tile .name{margin-top:0}
   .grid.one .tile .txt{flex:1}
+  .grid.one .chip{top:50%;right:78px;transform:translateY(-50%)}
   .switch{width:50px;height:30px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);position:relative;flex:none}
-  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
-    background:var(--faint);transition:all .2s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--faint);transition:all .2s}
   .tile.on .switch{background:var(--c);border-color:var(--c)}
   .tile.on .switch::after{left:23px;background:#0b0f14}
 
   .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,var(--bg) 70%,transparent)}
+    background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:3}
   .bar-in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
-  .alloff{flex:none;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
-    cursor:pointer;font-weight:600}
+  .alloff{flex:none;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
   .alloff:disabled{opacity:.45}
   .info{flex:1;color:var(--faint);font-size:12px;line-height:1.35}
 
+  /* settings sheet */
+  .scrim{position:fixed;inset:0;background:rgba(5,7,10,.6);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);
+    border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sheet-head h3{margin:0;font-size:18px}
+  .sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+  .sec h4{margin:0 0 2px;font-size:14.5px}
+  .sec p{margin:0;color:var(--muted);font-size:12.5px}
+  .field{margin-top:14px}
+  .field .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .field .lab b{color:var(--text);font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--auto)}
+  .gates{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+  .gates th{color:var(--muted);font-weight:600;text-align:left;padding:4px 2px}
+  .gates td{padding:5px 2px;vertical-align:middle}
+  .gates td.g{color:var(--muted);white-space:nowrap;width:74px}
+  .meter{position:relative;height:8px;border-radius:6px;background:var(--panel-2);margin-bottom:4px;overflow:hidden}
+  .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--fan);transition:width .25s}
+  .meter i.hot{background:var(--warn)}
+  .meter u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text);opacity:.8}
+  .gates input{width:58px;padding:5px 6px;border-radius:8px;font-size:12.5px}
+  .btnrow{display:flex;gap:10px;margin-top:14px}
+  .btn{flex:1;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;font-weight:600}
+  .btn.main{background:var(--auto);border-color:var(--auto);color:#160b2b}
+  .btn:disabled{opacity:.5}
+
   #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;
     background:#232a35;border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;
-    font-size:14px;max-width:calc(100% - 32px);transition:all .25s;pointer-events:none;z-index:9}
+    font-size:14px;max-width:calc(100% - 32px);transition:all .25s;pointer-events:none;z-index:20}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -123,16 +185,13 @@
         <circle cx="20" cy="16" r="2.4" fill="#ffb547"/><circle cx="20" cy="24" r="2.4" fill="#38d3c1"/></svg>
       <div><h1>Smart Switchboard</h1><p>Sign in with your EMQX app user</p></div>
     </div>
-
     <label for="user">Username</label>
     <input id="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="pass">Password</label>
     <input id="pass" type="password" autocomplete="current-password" required>
     <div class="row"><input id="remember" type="checkbox"><label for="remember" style="margin:0">Keep me signed in on this phone</label></div>
-
     <button class="primary" id="loginBtn" type="submit">Connect</button>
     <div class="error" id="loginError" role="alert"></div>
-
     <details id="adv">
       <summary>Connection settings</summary>
       <label for="host">Broker address</label>
@@ -155,6 +214,9 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="pill wait" id="statusPill"><span class="dot"></span><span id="statusText">Connecting</span></span>
+      <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      </button>
       <button class="iconbtn" id="logoutBtn" title="Sign out" aria-label="Sign out">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
       </button>
@@ -163,7 +225,34 @@
 
   <div class="banner hidden" id="offlineBanner">The switchboard is offline. Check its power and Wi-Fi. Controls will work again as soon as it reconnects.</div>
 
-  <h2>Lights</h2>
+  <div class="room" id="roomCard" data-room="unknown">
+    <div class="room-top">
+      <div class="room-ico" id="roomIco"></div>
+      <div class="room-txt">
+        <div class="room-title" id="roomTitle">Checking the room…</div>
+        <div class="room-detail" id="roomDetail">Waiting for the radar</div>
+      </div>
+      <button class="automaster" id="autoBtn" aria-pressed="false" aria-label="Auto mode">
+        <div class="sw"></div><span>AUTO</span>
+      </button>
+    </div>
+    <div class="progress hidden" id="progress"><i id="progressBar"></i></div>
+    <button class="linkbtn" id="radarToggle" aria-expanded="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      Live radar view
+    </button>
+    <div class="radarview hidden" id="radarView">
+      <svg id="radarSvg" viewBox="0 0 320 178" aria-label="Radar view"></svg>
+      <div class="stats">
+        <div class="stat"><b id="stMove">–</b><small>Moving target</small></div>
+        <div class="stat"><b id="stStill">–</b><small>Still target</small></div>
+        <div class="stat"><b id="stOut">–</b><small>OUT pin</small></div>
+      </div>
+      <div class="hint" id="radarHint">The radar measures distance only, not direction.</div>
+    </div>
+  </div>
+
+  <h2>Lights <small>Tap AUTO to let presence control a device</small></h2>
   <div class="grid" id="grid-light"></div>
   <h2>Fans</h2>
   <div class="grid" id="grid-fan"></div>
@@ -175,6 +264,56 @@
   <div class="bar-in">
     <button class="alloff" id="allOffBtn">All off</button>
     <div class="info" id="info">Waiting for board info…</div>
+  </div>
+</div>
+
+<!-- ======================= SETTINGS ======================= -->
+<div class="scrim hidden" id="scrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">Settings</h3>
+      <button class="iconbtn" id="closeSheet" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="sec">
+      <h4>Automation</h4>
+      <p>How long the room must stay empty before Auto devices switch off.</p>
+      <div class="field">
+        <div class="lab"><span>Switch off after</span></div>
+        <select id="delaySel"></select>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h4>Radar sensor</h4>
+      <p id="radarFw">LD2410C · firmware unknown</p>
+      <div class="field">
+        <div class="lab"><span>Max distance, moving person</span><b id="mmLab">–</b></div>
+        <input type="range" id="maxMove" min="2" max="8" step="1">
+      </div>
+      <div class="field">
+        <div class="lab"><span>Max distance, still person</span><b id="msLab">–</b></div>
+        <input type="range" id="maxStill" min="2" max="8" step="1">
+      </div>
+      <div class="field">
+        <div class="lab"><span>Hold after last detection</span><b id="holdLab">–</b></div>
+        <input type="range" id="hold" min="0" max="60" step="1">
+      </div>
+      <details id="gatesBox">
+        <summary>Advanced: thresholds per distance gate</summary>
+        <p style="margin-top:8px">Bars show live signal energy. A gate detects a person when its bar crosses the white line (the threshold). Raise a threshold to ignore a ceiling fan or curtain at that distance.</p>
+        <table class="gates">
+          <thead><tr><th>Gate</th><th>Moving</th><th>Still</th></tr></thead>
+          <tbody id="gateRows"></tbody>
+        </table>
+      </details>
+      <div class="btnrow">
+        <button class="btn" id="defaultsBtn">Factory defaults</button>
+        <button class="btn main" id="saveRadarBtn">Save to radar</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -200,60 +339,110 @@ const CONFIG = {
     { ch: 6, name: "Fan 3",  kind: "fan"   },
     { ch: 7, name: "AC",     kind: "ac"    },
   ],
+  delays: [30, 60, 120, 300, 600, 900, 1800],   // choices for "Switch off after" (seconds)
   commandTimeoutMs: 6000,
 };
 
 /* ---------------------------------------------------------------- */
 const $ = (id) => document.getElementById(id);
 const LS_SETTINGS = "sb.settings", LS_CREDS = "sb.creds";
+const GATE_M = 0.75;   // one LD2410C distance gate = 0.75 m
 
 const ICONS = {
   light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>',
   fan:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C11 7 11.5 3 14 3c2.2 0 2.4 3.4-2 7.4z"/><path d="M13.4 12.8c2.5 2.4 4 6.2 1.8 7.4-1.9 1.1-3.8-1.7-1.8-7.4z"/><path d="M10.6 12.8c-3.4.9-7.4-.1-7.4-2.6 0-2.2 3.3-2 7.4 2.6z"/></svg>',
   ac:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.9 6.5l14.2 11"/><path d="M19.1 6.5L4.9 17.5"/><path d="M9 4l3 2 3-2"/><path d="M9 20l3-2 3 2"/></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg>',
+  empty: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>',
+  timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg>',
 };
 
 const state = {
   client: null,
   relays: {},          // ch -> true/false/undefined
   pending: {},         // ch -> timeout id
-  boardOnline: null,   // true/false/null(unknown)
+  boardOnline: null,
   everConnected: false,
+  config: null,        // {auto, autoMask, delay, offMask}
+  presence: null,      // presence JSON + recvAt
+  radarCfg: null,      // radar/config JSON
+  live: null,          // last radar live JSON
+  liveMode: null,      // null | "ON" | "ENG"
+  liveTimer: null,
+  formDirty: false,
+  savingRadar: false,
 };
 
 function settings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}"); } catch (e) {}
-  return {
-    host: s.host || CONFIG.host,
-    port: Number(s.port) || CONFIG.port,
-    deviceId: s.deviceId || CONFIG.deviceId,
-  };
+  return { host: s.host || CONFIG.host, port: Number(s.port) || CONFIG.port, deviceId: s.deviceId || CONFIG.deviceId };
 }
 const base = () => `${CONFIG.topicRoot}/${settings().deviceId}`;
+const bit = (ch) => 1 << (ch - 1);
+const fmtM = (cm) => (cm / 100).toFixed(2) + " m";
+const connectedAndOnline = () => !!(state.client && state.client.connected && state.boardOnline === true);
 
 /* ---------------- UI builders ---------------- */
 function buildTiles() {
   for (const k of ["light", "fan", "ac"]) $("grid-" + k).innerHTML = "";
   for (const c of CONFIG.channels) {
-    const b = document.createElement("button");
-    b.className = "tile";
-    b.dataset.ch = c.ch;
-    b.dataset.kind = c.kind;
-    b.setAttribute("aria-pressed", "false");
-    b.innerHTML = c.kind === "ac"
-      ? `<span class="ico">${ICONS.ac}</span><span class="txt"><div class="name">${c.name}</div><div class="st">—</div></span><span class="switch"></span>`
-      : `<span class="ico">${ICONS[c.kind]}</span><span><div class="name">${c.name}</div><div class="st">—</div></span>`;
-    b.addEventListener("click", () => toggle(c.ch));
-    $("grid-" + c.kind).appendChild(b);
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.dataset.ch = c.ch;
+    t.dataset.kind = c.kind;
+    t.innerHTML = (c.kind === "ac"
+      ? `<button class="tile-main" aria-pressed="false"><span class="ico">${ICONS.ac}</span><span class="txt"><div class="name">${c.name}</div><div class="st">–</div></span><span class="switch"></span></button>`
+      : `<button class="tile-main" aria-pressed="false"><span class="ico">${ICONS[c.kind]}</span><span><div class="name">${c.name}</div><div class="st">–</div></span></button>`)
+      + `<button class="chip" aria-pressed="false" aria-label="Auto for ${c.name}">AUTO</button>`;
+    t.querySelector(".tile-main").addEventListener("click", () => toggle(c.ch));
+    t.querySelector(".chip").addEventListener("click", () => toggleDeviceAuto(c.ch));
+    $("grid-" + c.kind).appendChild(t);
   }
+}
+
+function buildSheet() {
+  const sel = $("delaySel");
+  sel.innerHTML = "";
+  for (const s of CONFIG.delays) sel.add(new Option(fmtDelay(s), s));
+  const rows = $("gateRows");
+  rows.innerHTML = "";
+  for (let g = 0; g < 9; g++) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="g">${(g * GATE_M).toFixed(2)}–${((g + 1) * GATE_M).toFixed(2)} m</td>
+      <td><div class="meter"><i id="mm${g}"></i><u id="mt${g}"></u></div><input type="number" min="0" max="100" id="mv${g}"></td>
+      <td><div class="meter"><i id="sm${g}"></i><u id="stt${g}"></u></div><input type="number" min="0" max="100" id="sv${g}" ${g < 2 ? 'disabled title="Fixed by the radar for gates 0 and 1"' : ""}></td>`;
+    rows.appendChild(tr);
+  }
+  for (const el of document.querySelectorAll("#scrim input")) el.addEventListener("input", () => { state.formDirty = true; renderSheet(); });
+}
+
+function fmtDelay(s) {
+  return s < 60 ? `${s} seconds` : s % 60 === 0 ? `${s / 60} minute${s === 60 ? "" : "s"}` : `${Math.floor(s / 60)} min ${s % 60} s`;
+}
+function fmtClock(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function fmtUptime(s) {
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+}
+
+/* ---------------- rendering ---------------- */
+function offDeadline() {
+  const p = state.presence;
+  if (!p || p.room !== "vacating" || !p.auto) return null;
+  const nowS = Date.now() / 1000;
+  // Prefer the board's timestamp; fall back to when we received the message
+  if (p.ts && Math.abs(nowS - p.ts) < 600) return (p.ts + p.offIn) * 1000;
+  return p.recvAt + p.offIn * 1000;
 }
 
 function render() {
   const connected = !!(state.client && state.client.connected);
-  const usable = connected && state.boardOnline === true;
+  const usable = connectedAndOnline();
+  const cfg = state.config || { auto: false, autoMask: 0, offMask: 0, delay: 120 };
+  const offMask = state.presence ? state.presence.offMask : cfg.offMask;
 
-  // status pill
   const pill = $("statusPill"), txt = $("statusText");
   pill.classList.remove("ok", "bad", "wait");
   if (!connected)                      { pill.classList.add("wait"); txt.textContent = state.everConnected ? "Reconnecting" : "Connecting"; }
@@ -262,36 +451,195 @@ function render() {
   else                                 { pill.classList.add("wait"); txt.textContent = "Waiting for board"; }
   $("offlineBanner").classList.toggle("hidden", !(connected && state.boardOnline === false));
 
+  // tiles
   for (const c of CONFIG.channels) {
     const el = document.querySelector(`.tile[data-ch="${c.ch}"]`);
     const on = state.relays[c.ch];
+    const autoOn = !!(cfg.autoMask & bit(c.ch));
+    const byAuto = !on && !!(offMask & bit(c.ch));
     el.classList.toggle("on", on === true);
     el.classList.toggle("pending", !!state.pending[c.ch]);
-    el.setAttribute("aria-pressed", on === true ? "true" : "false");
-    el.querySelector(".st").textContent = state.pending[c.ch] ? "Switching…" : on === true ? "On" : on === false ? "Off" : "—";
-    el.disabled = !usable;
+    el.classList.toggle("byauto", byAuto);
+    const main = el.querySelector(".tile-main"), chip = el.querySelector(".chip");
+    main.setAttribute("aria-pressed", on === true ? "true" : "false");
+    chip.setAttribute("aria-pressed", autoOn ? "true" : "false");
+    el.querySelector(".st").textContent = state.pending[c.ch] ? "Switching…"
+      : on === true ? "On" : byAuto ? "Off · by Auto" : on === false ? "Off" : "–";
+    main.disabled = !usable;
+    chip.disabled = !usable || !state.config;
   }
   $("allOffBtn").disabled = !usable;
+  $("autoBtn").disabled = !usable || !state.config;
+  $("autoBtn").setAttribute("aria-pressed", cfg.auto ? "true" : "false");
+  renderRoom();
 }
 
+function renderRoom() {
+  const p = state.presence, cfg = state.config || {};
+  const card = $("roomCard");
+  let room = "unknown", title = "Checking the room…", detail = "Waiting for the radar", icon = ICONS.empty;
+  let progress = null;
+
+  if (state.boardOnline === false) {
+    detail = "The board is offline";
+  } else if (p && p.radar === "fault") {
+    room = "fault"; icon = ICONS.alert;
+    title = "Radar not responding";
+    detail = "Automation paused. Check the LD2410C wiring.";
+  } else if (p && p.room === "occupied") {
+    room = "occupied"; icon = ICONS.person;
+    title = "Someone is here";
+    const t = p.target === "still" ? "Sitting still" : p.target === "none" ? "Present" : "Moving";
+    const l = state.live && state.liveMode ? state.live : null;
+    let dist = "";
+    if (l && l.ok) dist = (l.s === 2 ? l.sd : l.md || l.sd) ? ` · ${fmtM(l.s === 2 ? l.sd : (l.md || l.sd))}` : "";
+    detail = t + dist + (cfg.auto ? "" : " · Auto mode is off");
+  } else if (p && p.room === "vacating") {
+    room = "vacating"; icon = ICONS.timer;
+    title = "Room empty";
+    if (cfg.auto) {
+      const n = countAutoOn();
+      const left = (offDeadline() - Date.now()) / 1000;
+      detail = n ? `Switching off ${n} device${n > 1 ? "s" : ""} in ${fmtClock(left)}` : "Nothing set to Auto is on";
+      if (n) progress = 1 - Math.max(0, left) / (cfg.delay || 120);
+    } else detail = "Auto mode is off";
+  } else if (p && p.room === "vacant") {
+    room = "vacant"; icon = ICONS.empty;
+    title = "Room empty";
+    const n = countBits(p.offMask || 0);
+    detail = !cfg.auto ? "Auto mode is off"
+      : n ? `${n} device${n > 1 ? "s" : ""} switched off by Auto · back on when someone enters` : "Everything set to Auto is off";
+  }
+  card.dataset.room = room;
+  $("roomIco").innerHTML = icon;
+  $("roomTitle").textContent = title;
+  $("roomDetail").textContent = detail;
+  $("progress").classList.toggle("hidden", progress === null);
+  if (progress !== null) $("progressBar").style.width = (Math.min(1, progress) * 100).toFixed(1) + "%";
+}
+
+function countBits(m) { let n = 0; for (; m; m &= m - 1) n++; return n; }
+function countAutoOn() {
+  const m = state.config ? state.config.autoMask : 0;
+  return CONFIG.channels.filter((c) => (m & bit(c.ch)) && state.relays[c.ch]).length;
+}
+
+/* live radar picture: sensor at the bottom, a 120° field, rings every 0.75 m */
+function renderRadar() {
+  const svg = $("radarSvg");
+  const l = state.live, cfg = state.radarCfg;
+  const cx = 160, cy = 168, R = 150, maxM = 6;
+  const r = (m) => (m / maxM) * R;
+  const pt = (rad, deg) => [cx + rad * Math.sin(deg * Math.PI / 180), cy - rad * Math.cos(deg * Math.PI / 180)];
+  const arc = (rad) => { const [x1, y1] = pt(rad, -60), [x2, y2] = pt(rad, 60); return `M${x1.toFixed(1)},${y1.toFixed(1)} A${rad},${rad} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}`; };
+  let s = "";
+  const [ex1, ey1] = pt(R, -60), [ex2, ey2] = pt(R, 60);
+  s += `<path d="M${cx},${cy} L${ex1},${ey1} A${R},${R} 0 0 1 ${ex2},${ey2} Z" fill="#161d27" stroke="#262c36"/>`;
+  for (let g = 1; g <= 8; g++) s += `<path d="${arc(r(g * GATE_M))}" fill="none" stroke="#262c36" stroke-dasharray="${g % 2 ? "2 4" : "none"}"/>`;
+  for (const m of [1.5, 3, 4.5, 6]) { const [x, y] = pt(r(m), 64); s += `<text x="${x}" y="${y + 4}" font-size="9" fill="#5b6475">${m} m</text>`; }
+  if (cfg && cfg.maxMove) s += `<path d="${arc(r(cfg.maxMove * GATE_M))}" fill="none" stroke="#b18cff" stroke-opacity=".55" stroke-width="1.5"/>`;
+  if (l && l.ok) {
+    if (l.s & 2 && l.sd) s += `<path d="${arc(r(Math.min(maxM, l.sd / 100)))}" fill="none" stroke="#38d3c1" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+    if (l.s & 1 && l.md) s += `<path d="${arc(r(Math.min(maxM, l.md / 100)))}" fill="none" stroke="#ffb547" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
+  }
+  s += `<rect x="${cx - 14}" y="${cy - 6}" width="28" height="10" rx="3" fill="#6ea8ff"/>`;
+  s += `<text x="${cx}" y="${cy - 12}" font-size="9" fill="#8a94a6" text-anchor="middle">LD2410C</text>`;
+  svg.innerHTML = s;
+
+  const ok = l && l.ok;
+  $("stMove").textContent = ok && l.s & 1 ? `${fmtM(l.md)} · ${l.me}` : "none";
+  $("stStill").textContent = ok && l.s & 2 ? `${fmtM(l.sd)} · ${l.se}` : "none";
+  $("stOut").textContent = l ? (l.out ? "HIGH" : "LOW") : "–";
+  $("radarHint").textContent = !l ? "Waiting for live data from the board…"
+    : !l.ok ? "No data from the radar. Check TX/RX wiring."
+    : "Orange = moving, teal = still (distance · energy). Purple ring = max distance.";
+}
+
+/* ---------------- settings sheet ---------------- */
+function fillSheetFromBoard() {
+  const cfg = state.config;
+  if (cfg) {
+    const sel = $("delaySel");
+    if (![...sel.options].some((o) => Number(o.value) === cfg.delay)) sel.add(new Option(fmtDelay(cfg.delay), cfg.delay));
+    sel.value = cfg.delay;
+  }
+  const r = state.radarCfg;
+  if (r && !state.formDirty) {
+    $("maxMove").value = r.maxMove; $("maxStill").value = r.maxStill; $("hold").value = r.hold;
+    for (let g = 0; g < 9; g++) { $("mv" + g).value = r.move[g]; $("sv" + g).value = r.still[g]; }
+  }
+  $("radarFw").textContent = r ? (r.ok ? `LD2410C · firmware ${r.fw}` : "Radar not responding: check wiring") : "Waiting for radar settings…";
+  renderSheet();
+}
+
+function renderSheet() {
+  $("mmLab").textContent = ($("maxMove").value * GATE_M).toFixed(2) + " m";
+  $("msLab").textContent = ($("maxStill").value * GATE_M).toFixed(2) + " m";
+  $("holdLab").textContent = $("hold").value + " s";
+  const l = state.live;
+  for (let g = 0; g < 9; g++) {
+    const mt = Number($("mv" + g).value) || 0, st = Number($("sv" + g).value) || 0;
+    $("mt" + g).style.left = `calc(${mt}% - 1px)`;
+    $("stt" + g).style.left = `calc(${st}% - 1px)`;
+    const me = l && l.mg ? l.mg[g] : 0, se = l && l.sg ? l.sg[g] : 0;
+    $("mm" + g).style.width = me + "%"; $("mm" + g).classList.toggle("hot", me > mt);
+    $("sm" + g).style.width = se + "%"; $("sm" + g).classList.toggle("hot", g >= 2 && se > st);
+  }
+  const usable = connectedAndOnline() && state.radarCfg && state.radarCfg.ok;
+  $("saveRadarBtn").disabled = !usable || state.savingRadar;
+  $("defaultsBtn").disabled = !usable || state.savingRadar;
+  $("saveRadarBtn").textContent = state.savingRadar ? "Saving…" : "Save to radar";
+}
+
+function openSheet() {
+  state.formDirty = false;
+  $("scrim").classList.remove("hidden");
+  fillSheetFromBoard();
+  updateLive();
+}
+function closeSheet() {
+  $("scrim").classList.add("hidden");
+  updateLive();
+}
+
+/* ---------------- live radar stream (only while someone is looking) ---------------- */
+function wantedLiveMode() {
+  if (!$("scrim").classList.contains("hidden")) return "ENG";
+  if ($("radarToggle").getAttribute("aria-expanded") === "true" && !document.hidden) return "ON";
+  return null;
+}
+function updateLive() {
+  const mode = wantedLiveMode();
+  if (mode === state.liveMode) return;
+  state.liveMode = mode;
+  clearInterval(state.liveTimer);
+  if (mode) {
+    sendLive(mode);
+    state.liveTimer = setInterval(() => sendLive(state.liveMode), 10000);
+  } else {
+    sendLive("OFF");
+    state.live = null;
+  }
+}
+function sendLive(mode) {
+  if (state.client && state.client.connected && mode) state.client.publish(`${base()}/radar/live`, mode, { qos: 0 });
+}
+
+/* ---------------- toast ---------------- */
 let toastTimer;
 function toast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
-}
-
-function fmtUptime(s) {
-  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
 }
 
 function showScreen(name) {
   $("login").classList.toggle("hidden", name !== "login");
   $("app").classList.toggle("hidden", name !== "app");
   $("bottomBar").classList.toggle("hidden", name !== "app");
+  if (name !== "app") $("scrim").classList.add("hidden");
 }
 
 /* ---------------- MQTT ---------------- */
@@ -302,22 +650,18 @@ function connect(username, password) {
   $("subtitle").textContent = `Device ${s.deviceId}`;
 
   if (state.client) { state.client.end(true); state.client = null; }
-  state.relays = {}; state.boardOnline = null; state.everConnected = false;
+  Object.assign(state, { relays: {}, boardOnline: null, everConnected: false, config: null, presence: null, radarCfg: null, live: null, liveMode: null });
+  clearInterval(state.liveTimer);
   for (const id of Object.values(state.pending)) clearTimeout(id);
   state.pending = {};
 
   const client = mqtt.connect(url, {
     username, password,
     clientId: "web-" + Math.random().toString(16).slice(2, 10),
-    clean: true,
-    protocolVersion: 4,          // MQTT 3.1.1
-    keepalive: 30,
-    reconnectPeriod: 4000,
-    connectTimeout: 10000,
+    clean: true, protocolVersion: 4, keepalive: 30, reconnectPeriod: 4000, connectTimeout: 10000,
   });
   state.client = client;
 
-  // if the very first connection never succeeds, go back to the login screen
   const firstTimeout = setTimeout(() => {
     if (!state.everConnected && state.client === client) {
       client.end(true);
@@ -331,28 +675,30 @@ function connect(username, password) {
     $("loginBtn").disabled = false;
     showScreen("app");
     const b = base();
-    client.subscribe([`${b}/relay/+/state`, `${b}/status`, `${b}/info`, `${b}/notice`], { qos: 1 }, (err) => {
+    client.subscribe([`${b}/relay/+/state`, `${b}/status`, `${b}/info`, `${b}/notice`, `${b}/config`,
+                      `${b}/presence`, `${b}/radar`, `${b}/radar/config`], { qos: 1 }, (err) => {
       if (err) toast("Subscribe failed: " + err.message);
     });
+    if (state.liveMode) sendLive(state.liveMode);
     render();
   });
 
   client.on("message", (topic, payload) => onMessage(topic, payload.toString()));
 
   client.on("error", (err) => {
-    // CONNACK 4 = bad username/password, 5 = not authorized
     if (err && (err.code === 4 || err.code === 5 || /not authori[sz]ed|bad user/i.test(err.message))) {
       clearTimeout(firstTimeout);
       client.end(true);
       localStorage.removeItem(LS_CREDS);
-      loginFailed("Wrong username or password (check Access Control → Client Authentication in EMQX).");
+      loginFailed("Wrong username or password (check Access Control → Authentication in EMQX).");
     }
   });
-
   client.on("close", render);
   client.on("offline", render);
   client.on("reconnect", render);
 }
+
+function parseJson(msg) { try { return JSON.parse(msg); } catch (e) { return null; } }
 
 function onMessage(topic, msg) {
   const b = base() + "/";
@@ -367,37 +713,62 @@ function onMessage(topic, msg) {
   } else if (rest === "status") {
     state.boardOnline = msg.trim() === "online";
   } else if (rest === "info") {
-    try {
-      const i = JSON.parse(msg);
-      $("info").textContent = `Wi-Fi ${i.ssid ?? ""} ${i.rssi} dBm · up ${fmtUptime(i.uptime)} · fw ${i.fw}`;
-    } catch (e) {}
+    const i = parseJson(msg);
+    if (i) $("info").textContent = `Wi-Fi ${i.ssid ?? ""} ${i.rssi} dBm · up ${fmtUptime(i.uptime)} · fw ${i.fw}` + (i.radar === "fault" ? " · radar fault" : "");
   } else if (rest === "notice") {
     toast(msg);
+    if (/Radar (settings saved|did not accept|not responding)/.test(msg)) { state.savingRadar = false; renderSheet(); }
+  } else if (rest === "config") {
+    const c = parseJson(msg);
+    if (c) { state.config = c; fillSheetFromBoard(); }
+  } else if (rest === "presence") {
+    const p = parseJson(msg);
+    if (p) { p.recvAt = Date.now(); state.presence = p; if (state.config) { state.config.auto = p.auto; state.config.offMask = p.offMask; } }
+  } else if (rest === "radar") {
+    const l = parseJson(msg);
+    if (l && state.liveMode) { state.live = l; renderRadar(); if (!$("scrim").classList.contains("hidden")) renderSheet(); }
+    return renderRoom();
+  } else if (rest === "radar/config") {
+    const r = parseJson(msg);
+    if (r) { state.radarCfg = r; if (state.savingRadar) { state.savingRadar = false; state.formDirty = false; } fillSheetFromBoard(); renderRadar(); }
   }
   render();
 }
 
-function sendCommand(ch, on) {
+function publish(suffix, payload, qos = 1) {
   const c = state.client;
-  if (!c || !c.connected) return toast("Not connected to the cloud");
-  if (state.boardOnline !== true) return toast("Switchboard is offline");
-  c.publish(`${base()}/relay/${ch}/set`, on ? "ON" : "OFF", { qos: 1, retain: false });
+  if (!c || !c.connected) { toast("Not connected to the cloud"); return false; }
+  if (state.boardOnline !== true) { toast("Switchboard is offline"); return false; }
+  c.publish(`${base()}/${suffix}`, typeof payload === "string" ? payload : JSON.stringify(payload), { qos, retain: false });
+  return true;
+}
+
+function sendCommand(ch, on) {
+  if (!publish(`relay/${ch}/set`, on ? "ON" : "OFF")) return;
   clearTimeout(state.pending[ch]);
-  state.pending[ch] = setTimeout(() => {
-    delete state.pending[ch];
-    toast("No reply from the switchboard");
-    render();
-  }, CONFIG.commandTimeoutMs);
+  state.pending[ch] = setTimeout(() => { delete state.pending[ch]; toast("No reply from the switchboard"); render(); }, CONFIG.commandTimeoutMs);
   if (navigator.vibrate) navigator.vibrate(12);
   render();
 }
-
 function toggle(ch) { sendCommand(ch, !(state.relays[ch] === true)); }
 
+function toggleDeviceAuto(ch) {
+  if (!state.config) return;
+  const on = !(state.config.autoMask & bit(ch));
+  if (publish("config/set", { ch, autoOn: on })) {
+    const name = CONFIG.channels.find((c) => c.ch === ch).name;
+    toast(on ? `${name} now follows presence` : `${name} is manual only`);
+  }
+}
+
+function toggleMasterAuto() {
+  if (!state.config) return;
+  const on = !state.config.auto;
+  if (publish("config/set", { auto: on })) toast(on ? "Auto mode on" : "Auto mode off: nothing switches automatically");
+}
+
 function allOff() {
-  const c = state.client;
-  if (!c || !c.connected || state.boardOnline !== true) return;
-  c.publish(`${base()}/all/set`, "OFF", { qos: 1, retain: false });
+  if (!publish("all/set", "OFF")) return;
   for (const ch of Object.keys(state.relays)) {
     if (state.relays[ch]) {
       clearTimeout(state.pending[ch]);
@@ -405,6 +776,27 @@ function allOff() {
     }
   }
   render();
+}
+
+function saveRadar() {
+  const move = [], still = [];
+  for (let g = 0; g < 9; g++) { move.push(clamp($("mv" + g).value)); still.push(clamp($("sv" + g).value)); }
+  const body = { maxMove: Number($("maxMove").value), maxStill: Number($("maxStill").value), hold: Number($("hold").value), move, still };
+  if (publish("radar/config/set", body)) { state.savingRadar = true; renderSheet(); }
+}
+function clamp(v) { v = Math.round(Number(v)); return isNaN(v) ? 0 : Math.max(0, Math.min(100, v)); }
+
+let defaultsArmed = null;
+function radarDefaults() {
+  const btn = $("defaultsBtn");
+  if (!defaultsArmed) {
+    btn.textContent = "Tap again to confirm";
+    defaultsArmed = setTimeout(() => { defaultsArmed = null; btn.textContent = "Factory defaults"; }, 3000);
+    return;
+  }
+  clearTimeout(defaultsArmed); defaultsArmed = null; btn.textContent = "Factory defaults";
+  state.formDirty = false;
+  if (publish("radar/config/set", { defaults: true })) { state.savingRadar = true; renderSheet(); }
 }
 
 /* ---------------- login flow ---------------- */
@@ -438,8 +830,9 @@ $("loginForm").addEventListener("submit", (e) => {
 });
 
 $("logoutBtn").addEventListener("click", () => {
-  if (state.client) state.client.end(true);
+  if (state.client) { sendLive("OFF"); state.client.end(true); }
   state.client = null;
+  clearInterval(state.liveTimer); state.liveMode = null;
   localStorage.removeItem(LS_CREDS);
   $("pass").value = "";
   $("loginError").textContent = "";
@@ -447,15 +840,36 @@ $("logoutBtn").addEventListener("click", () => {
 });
 
 $("allOffBtn").addEventListener("click", allOff);
+$("autoBtn").addEventListener("click", toggleMasterAuto);
+$("settingsBtn").addEventListener("click", openSheet);
+$("closeSheet").addEventListener("click", closeSheet);
+$("scrim").addEventListener("click", (e) => { if (e.target === $("scrim")) closeSheet(); });
+$("delaySel").addEventListener("change", () => {
+  if (publish("config/set", { delay: Number($("delaySel").value) })) toast(`Auto-off delay: ${fmtDelay(Number($("delaySel").value))}`);
+});
+$("saveRadarBtn").addEventListener("click", saveRadar);
+$("defaultsBtn").addEventListener("click", radarDefaults);
+$("radarToggle").addEventListener("click", () => {
+  const open = $("radarToggle").getAttribute("aria-expanded") !== "true";
+  $("radarToggle").setAttribute("aria-expanded", String(open));
+  $("radarView").classList.toggle("hidden", !open);
+  renderRadar();
+  updateLive();
+});
 
-// When the phone wakes the page up again, make sure the connection is fresh
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && state.client && !state.client.connected) state.client.reconnect();
+  updateLive();
 });
+
+// countdown + "last seen" refresh
+setInterval(() => { if (state.presence && state.presence.room === "vacating") renderRoom(); }, 1000);
 
 /* ---------------- start ---------------- */
 buildTiles();
+buildSheet();
 fillSettingsForm();
+renderRadar();
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem(LS_CREDS) || "null"); } catch (e) {}
 if (typeof mqtt === "undefined") {
